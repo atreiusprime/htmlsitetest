@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StarStream - Your Group Name</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+
+        .logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20ального;
+            align-items: center;
+        }
+
+        .search-btn, .profile-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            font-size: 20px;
+            padding: 8px;
+            border-radius: 50%;
+            transition: background 0.3s;
+        }
+
+        .search-btn:hover, .profile-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            height: 80vh;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080"><rect fill="%23161616" width="1920" height="1080"/><rect fill="%23667eea" opacity="0.1" x="400" y="200" width="600" height="400" rx="20"/><rect fill="%23764ba2" opacity="0.1" x="900" y="400" width="600" height="400" rx="20"/></svg>') center/cover;
+        }
+
+        .hero-content {
+            padding: 0 40px;
+            max-width: 600px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .play-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .play-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 60px 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 2em;
+            font-weight: 600;
+        }
+
+        .view-all {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .view-all:hover {
+            color: #764ba2;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .content-card {
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.2);
+        }
+
+        .content-card:hover .card-overlay {
+            opacity: 1;
+        }
+
+        .card-thumbnail {
+            width: 100%;
+            height: 160px;
+            background: linear-gradient(135deg, #2a2a2a 0%, #1a1a1a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .play-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #0a0a0a;
+        }
+
+        .card-info {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .card-meta {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            background: rgba(102, 126, 234, 0.2);
+            color: #667eea;
+            border-radius: 4px;
+            font-size: 12px;
+            margin-top: 8px;
+        }
+
+        /* Episodes List */
+        .episodes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .episode-item {
+            background: #1a1a1a;
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            transition: background 0.3s;
+            cursor: pointer;
+        }
+
+        .episode-item:hover {
+            background: #252525;
+        }
+
+        .episode-number {
+            color: #667eea;
+            font-weight: bold;
+            font-size: 18px;
+            min-width: 40px;
+        }
+
+        .episode-thumbnail {
+            width: 120px;
+            height: 70px;
+            background: #2a2a2a;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+
+        .episode-details {
+            flex: 1;
+        }
+
+        .episode-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .episode-meta {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* Search Overlay */
+        .search-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .search-overlay.active {
+            display: flex;
+        }
+
+        .search-container {
+            width: 90%;
+            max-width: 600px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 20px;
+            font-size: 24px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid #667eea;
+            color: white;
+            outline: none;
+        }
+
+        .search-close {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 80px;
+        }
+
+        .footer-logo {
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            color: #888;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #667eea;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header {
+                padding: 15px 20px;
+            }
+
+            .hero h1 {
+                font-size: 2.5em;
+            }
+
+            .content-section {
+                padding: 40px 20px;
+            }
+
+            .content-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+                gap: 15px;
+            }
+
+            .episode-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .episode-thumbnail {
+                width: 100%;
+                height: 150px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo-section">
+            <div class="logo">S</div>
+            <span>starstream</span>
+            <span style="opacity: 0.5; margin-left: 10px;">|</span>
+            <span style="margin-left: 10px;">Your Group</span>
+        </div>
+        <div class="header-actions">
+            <button class="search-btn" onclick="openSearch()">🔍</button>
+            <button class="profile-btn">👤</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>New Release</h1>
+            <p>Watch the latest content from Your Group, featuring exclusive performances, behind-the-scenes moments, and special episodes.</p>
+            <button class="play-btn">
+                ▶ Play Latest Episode
+            </button>
+        </div>
+    </section>
+
+    <!-- Shows Section -->
+    <section class="content-section">
+        <div class="section-header">
+            <h2 class="section-title">Shows</h2>
+            <a href="#" class="view-all">View All →</a>
+        </div>
+        <div class="content-grid">
+            <div class="content-card">
+                <div class="card-thumbnail">
+                    <div class="card-overlay">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="card-title">SIGNAL</div>
+                    <div class="card-meta">Series • 847 episodes</div>
+                </div>
+            </div>
+            <div class="content-card">
+                <div class="card-thumbnail">
+                    <div class="card-overlay">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="card-title">Behind the Scenes</div>
+                    <div class="card-meta">Content • 65 videos</div>
+                    <div class="badge">NEW</div>
+                </div>
+            </div>
+            <div class="content-card">
+                <div class="card-thumbnail">
+                    <div class="card-overlay">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="card-title">Music Videos</div>
+                    <div class="card-meta">Movie • 12 videos</div>
+                </div>
+            </div>
+            <div class="content-card">
+                <div class="card-thumbnail">
+                    <div class="card-overlay">
+                        <div class="play-icon">▶</div>
+                    </div>
+                </div>
+                <div class="card-info">
+                    <div class="card-title">Live Performances</div>
+                    <div class="card-meta">Series • 34 videos</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Episodes -->
+    <section class="content-section">
+        <div class="section-header">
+            <h2 class="section-title">Recent Episodes</h2>
+            <a href="#" class="view-all">All Episodes →</a>
+        </div>
+        <div class="episodes-list">
+            <div class="episode-item">
+                <div class="episode-number">01</div>
+                <div class="episode-thumbnail"></div>
+                <div class="episode-details">
+                    <div class="episode-title">Introduction Episode</div>
+                    <div class="episode-meta">Member Name • 04:45</div>
+                </div>
+            </div>
+            <div class="episode-item">
+                <div class="episode-number">02</div>
+                <div class="episode-thumbnail"></div>
+                <div class="episode-details">
+                    <div class="episode-title">Dance Practice</div>
+                    <div class="episode-meta">Full Group • 03:24</div>
+                </div>
+            </div>
+            <div class="episode-item">
+                <div class="episode-number">03</div>
+                <div class="episode-thumbnail"></div>
+                <div class="episode-details">
+                    <div class="episode-title">Daily Schedule</div>
+                    <div class="episode-meta">Behind the Scenes • 05:12</div>
+                </div>
+            </div>
+            <div class="episode-item">
+                <div class="episode-number">04</div>
+                <div class="episode-thumbnail"></div>
+                <div class="episode-details">
+                    <div class="episode-title">Recording Session</div>
+                    <div class="episode-meta">Studio Content • 06:33</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Overlay -->
+    <div class="search-overlay" id="searchOverlay">
+        <button class="search-close" onclick="closeSearch()">✕</button>
+        <div class="search-container">
+            <input type="text" class="search-input" placeholder="Search for content..." id="searchInput">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-logo">
+            <div class="logo" style="margin: 0 auto; margin-bottom: 10px;">S</div>
+            <div style="font-size: 18px; font-weight: 500;">StarStream</div>
+        </div>
+        <div class="footer-text">
+            Made with ❤️ for fans
+        </div>
+        <div class="footer-links">
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+            <a href="#">Terms</a>
+            <a href="#">Privacy</a>
+        </div>
+    </footer>
+
+    <script>
+        // Search functionality
+        function openSearch() {
+            document.getElementById('searchOverlay').classList.add('active');
+            document.getElementById('searchInput').focus();
+        }
+
+        function closeSearch() {
+            document.getElementById('searchOverlay').classList.remove('active');
+            document.getElementById('searchInput').value = '';
+        }
+
+        // Close search on ESC key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeSearch();
+            }
+        });
+
+        // Video data - Replace these with actual YouTube/Vimeo links
+        const videoLinks = {
+            'signal-ep1': 'https://youtube.com/watch?v=VIDEO_ID_HERE',
+            'signal-ep2': 'https://youtube.com/watch?v=VIDEO_ID_HERE',
+            'signal-ep3': 'https://youtube.com/watch?v=VIDEO_ID_HERE',
+            'signal-ep4': 'https://youtube.com/watch?v=VIDEO_ID_HERE',
+            'behind-scenes': 'https://youtube.com/watch?v=VIDEO_ID_HERE',
+            'music-videos': 'https://youtube.com/watch?v=VIDEO_ID_HERE',
+            'live-performances': 'https://youtube.com/watch?v=VIDEO_ID_HERE'
+        };
+
+        // Handle video clicks
+        document.querySelectorAll('.content-card, .episode-item').forEach((item, index) => {
+            item.addEventListener('click', function() {
+                // Add animation
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                    // Open video in new tab
+                    // Replace with actual video URLs when you have them
+                    window.open('https://youtube.com/watch?v=dQw4w9WgXcQ', '_blank');
+                }, 200);
+            });
+        });
+
+        // Parallax effect on hero
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            hero.style.transform = `translateY(${scrolled * 0.5}px)`;
+            hero.style.opacity = 1 - (scrolled * 0.002);
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.content-card, .episode-item').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
